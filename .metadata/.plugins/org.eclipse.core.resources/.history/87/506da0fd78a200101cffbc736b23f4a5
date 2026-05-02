@@ -1,0 +1,103 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import javax.swing.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Filter {
+
+    private WebDriver driver;
+    private WebDriverWait wait;
+
+    @FindBy(id = "p_36/range-slider_slider-item_lower-bound-slider")
+    private WebElement minSliderInput;
+
+    @FindBy(id = "p_36/range-slider_slider-item_upper-bound-slider")
+    private WebElement maxSliderInput;
+
+    @FindBy(xpath = "//input[@aria-label='Go - Submit price range']")
+    private WebElement goButton;
+
+    @FindBy(xpath = "//span[text()='Sony']/ancestor::a//i[@class='a-icon a-icon-checkbox']")
+    WebElement sonyBrand;
+
+    @FindBy(xpath = "//a[@aria-label='Apply the filter 4 Stars & Up to narrow results']")
+    WebElement reviewFilter;
+
+    @FindBy(xpath = "//div[@data-component-type='s-search-result']")
+    private List<WebElement> results = new ArrayList<>();
+
+    public Filter(WebDriver driver, WebDriverWait wait){
+        this.driver = driver;
+        this.wait = wait;
+        PageFactory.initElements(driver, this);
+    }
+
+    public void price() {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        wait.until(ExpectedConditions.visibilityOf(minSliderInput));
+
+        int sliderMin = Integer.parseInt(minSliderInput.getAttribute("min"));
+        int sliderMax = Integer.parseInt(maxSliderInput.getAttribute("max"));
+
+        int desiredMinPrice = 5000;
+        int desiredMaxPrice = 15000;
+
+        int sliderRange = sliderMax - sliderMin;
+        int minValue = (int) ((desiredMinPrice / 25000.0) * sliderRange);
+        int maxValue = (int) ((desiredMaxPrice / 25000.0) * sliderRange);
+
+        js.executeScript(
+                "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input')); arguments[0].dispatchEvent(new Event('change'));",
+                minSliderInput, String.valueOf(minValue)
+        );
+        js.executeScript(
+                "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input')); arguments[0].dispatchEvent(new Event('change'));",
+                maxSliderInput, String.valueOf(maxValue)
+        );
+
+        js.executeScript("arguments[0].scrollIntoView(true);", goButton);
+        goButton.click();
+
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[contains(text(),'results for')]")));
+        System.out.println("Applied price range filter successfully (₹" + desiredMinPrice + "–₹" + desiredMaxPrice + ").");
+    }
+
+    public void brand(){
+        wait.until(ExpectedConditions.elementToBeClickable(sonyBrand));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", sonyBrand);
+        sonyBrand.click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[contains(text(),'results for')]")));
+        System.out.println("Sony brand filter applied successfully.");
+    }
+
+    public void review(){
+        wait.until(ExpectedConditions.elementToBeClickable(reviewFilter));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", reviewFilter);
+        reviewFilter.click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[contains(text(),'results for')]")));
+        System.out.println("4 stars & up filter applied successfully.");
+    }
+
+    public void load(){
+        Assert.assertTrue(results.size() >= 2, "Atleast two items should be visible after search");
+        Actions action = new Actions(driver);
+        for (int i=0 ; i<30 ; i++){
+            action.sendKeys(Keys.ARROW_DOWN).build().perform();
+        }
+        for (int i=0 ; i<30 ; i++){
+            action.sendKeys(Keys.ARROW_UP).build().perform();
+        }
+    }
+
+}

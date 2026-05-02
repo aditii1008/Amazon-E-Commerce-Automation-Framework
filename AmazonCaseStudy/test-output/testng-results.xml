@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-10-06T12:23:01 IST" name="Suite" finished-at="2025-10-06T12:23:38 IST" duration-ms="36634">
+    <groups>
+    </groups>
+    <test started-at="2025-10-06T12:23:01 IST" name="Test" finished-at="2025-10-06T12:23:38 IST" duration-ms="36634">
+      <class name="tests.Tests">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.Tests@4116aac9]" started-at="2025-10-06T12:23:01 IST" name="setUp" finished-at="2025-10-06T12:23:05 IST" duration-ms="3691" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="login()[pri:1, instance:tests.Tests@4116aac9]" started-at="2025-10-06T12:23:05 IST" name="login" finished-at="2025-10-06T12:23:08 IST" duration-ms="3166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- login -->
+        <test-method signature="search()[pri:2, instance:tests.Tests@4116aac9]" started-at="2025-10-06T12:23:08 IST" name="search" finished-at="2025-10-06T12:23:14 IST" duration-ms="5918" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- search -->
+        <test-method signature="filter()[pri:3, instance:tests.Tests@4116aac9]" started-at="2025-10-06T12:23:14 IST" name="filter" finished-at="2025-10-06T12:23:22 IST" duration-ms="7797" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filter -->
+        <test-method signature="addToWishlist()[pri:4, instance:tests.Tests@4116aac9]" started-at="2025-10-06T12:23:22 IST" name="addToWishlist" finished-at="2025-10-06T12:23:31 IST" duration-ms="9191" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addToWishlist -->
+        <test-method signature="wishlistToCart()[pri:5, instance:tests.Tests@4116aac9]" started-at="2025-10-06T12:23:31 IST" name="wishlistToCart" finished-at="2025-10-06T12:23:35 IST" duration-ms="4237" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- wishlistToCart -->
+        <test-method signature="buy()[pri:6, instance:tests.Tests@4116aac9]" started-at="2025-10-06T12:23:35 IST" name="buy" finished-at="2025-10-06T12:23:38 IST" duration-ms="2567" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- buy -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.Tests@4116aac9]" started-at="2025-10-06T12:23:38 IST" name="tearDown" finished-at="2025-10-06T12:23:38 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.Tests -->
+    </test> <!-- Test -->
+  </suite> <!-- Suite -->
+</testng-results>
